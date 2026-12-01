@@ -5358,7 +5358,7 @@ addWallFloorAO(X_BACK+1.72, aoY, Z_DIV+0.29, 3.45, 0.30, 0);              // div
 addWallFloorAO(X_BACK+1.72, aoY, Z_DIV-0.29, 3.45, 0.30, Math.PI);        // dividing wall bedroom side
 addFloorAO(X_BACK+0.52, aoY, Z_DIV+1.72, 1.0, 3.3, 0.72);                 // kitchen base contact AO
 addFloorAO(X_BACK+2.48, aoY, Z_WEST-0.72, 2.4, 1.25, 0.55);               // modular sofa contact AO
-addFloorAO(X_BACK+1.15+1.08, aoY, Z_EAST+1.62, 2.35, 1.75, 0.62);         // bed platform contact AO
+addFloorAO(X_BACK+1.41+1.06, aoY, Z_EAST+1.62, 2.35, 1.75, 0.62);         // bed platform contact AO
 addFloorAO(CAB_FRONT-0.46, aoY, Z_EAST+1.62, 0.85, 1.55, 0.48);           // desk contact AO
 addWarmGlow(X_BACK+0.26, FFE+1.52, Z_DIV+2.58, 1.65, 0.58);               // glowing 80 cm backlit halo mirror
 addWarmGlow(X_BACK+1.26, FFE+1.30, Z_EAST+1.62, 1.45, 0.48);              // bedroom headboard niche glow
@@ -5398,8 +5398,8 @@ dLampS.position.set(CAB_FRONT-0.42, FFE+0.96, Z_EAST+1.14); scene.add(dLampS);
 //       with 6 cm acoustic back wall on bedroom side (Z_DIV-0.10..Z_DIV-0.04); lower zone (Y=0.56..0.94m) opens 14 cm deep
 //       to BEDROOM side (Z_DIV-0.10..Z_DIV+0.04) with 8 cm solid backing on living side — ZERO overlap!
 const divH = H_BACK - 0.22;
-const divPocketBay = new THREE.Mesh(makePlankBox(1.30, divH, 0.16), matPine);
-divPocketBay.position.set(X_BACK + 2.80, FFE + divH/2, Z_DIV); divPocketBay.castShadow = true; divPocketBay.receiveShadow = true; scene.add(divPocketBay);
+const divPocketBay = new THREE.Mesh(makePlankBox(1.48, divH, 0.16), matPine);
+divPocketBay.position.set(X_BACK + 2.89, FFE + divH/2, Z_DIV); divPocketBay.castShadow = true; divPocketBay.receiveShadow = true; scene.add(divPocketBay);
 
 function buildRecessedLayer(zStart, depth, x0, x1, y0, y1, nMidShelves) {
   const sh = new THREE.Shape();
@@ -5431,40 +5431,42 @@ buildRecessedLayer(Z_DIV - 0.10, 0.06, 1.32, 2.02, 0.56, 0.94, 0);
 const bedCubbyBack = new THREE.Mesh(makePlankBox(0.70, 0.38, 0.02), matTrimPine);
 bedCubbyBack.position.set(X_BACK+1.67, FFE+0.75, Z_DIV-0.035); scene.add(bedCubbyBack);
 
-const divFront = new THREE.Mesh(makePlankBox(0.40, H_FRONT-0.05, 0.16), matPine);
-divFront.position.set(CAB_FRONT-0.33, FFE+(H_FRONT-0.05)/2, Z_DIV); scene.add(divFront);
-const divTop = new THREE.Mesh(makePlankBox(1.38, H_FRONT-2.10, 0.16), matPine);
-divTop.position.set(X_BACK+4.12, FFE+2.10+(H_FRONT-2.10)/2, Z_DIV); scene.add(divTop);
-const pocketDoor = new THREE.Mesh(new THREE.BoxGeometry(1.32, 2.08, 0.052), matBlack);
-pocketDoor.position.set(X_BACK+2.82, FFE+1.04, Z_DIV); scene.add(pocketDoor);
+const divFront = new THREE.Mesh(makePlankBox(0.08, H_FRONT-0.05, 0.16), matPine);
+divFront.position.set(CAB_FRONT-0.18, FFE+(H_FRONT-0.05)/2, Z_DIV); scene.add(divFront);
+const divTopH = Math.max(0.08, H_FRONT - WIN_H - 0.03);
+const divTop = new THREE.Mesh(makePlankBox(1.50, divTopH, 0.16), matPine);
+divTop.position.set(X_BACK+4.36, FFE+WIN_H+divTopH/2, Z_DIV); scene.add(divTop);
+const pocketDoor = new THREE.Mesh(new THREE.BoxGeometry(1.46, WIN_H-0.02, 0.052), matBlack);
+pocketDoor.position.set(X_BACK+2.91, FFE+(WIN_H-0.02)/2, Z_DIV); scene.add(pocketDoor);
 
-// 5g. Behind-Bed Capped 2.15 m Walk-In Closet (Unobstructed SE Clerestory Above!) + Hinged Closet Door
-const clX = X_BACK + 1.15;
+// 5g. Behind-Bed Capped 2.15 m Walk-In Closet (1.17 m clear interior depth, 69 cm clear in front of drawers, mirror on inside of door!)
+const clX = X_BACK + 1.41;
 // Stop hWall cleanly inside the interior pine lining (Z_EAST + 0.18) so it NEVER z-fights through the exterior charred SW wall!
-const hWall = new THREE.Mesh(makePlankBox(0.14, CL_H, 2.12), matPine); hWall.position.set(clX, FFE+CL_H/2, Z_EAST+1.24); hWall.receiveShadow=true; scene.add(hWall);
-const cLid = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.06, 3.15), matPine); cLid.position.set(X_BACK+0.62, FFE+CL_H, Z_EAST+1.62); scene.add(cLid);
-const cHdr = new THREE.Mesh(new THREE.BoxGeometry(0.14, CL_H-2.02, 0.90), matPine); cHdr.position.set(clX, FFE+2.02+(CL_H-2.02)/2, Z_DIV-0.48); scene.add(cHdr);
-// Pivoting flush closet door
+const hWall = new THREE.Mesh(makePlankBox(0.10, CL_H, 2.12), matPine); hWall.position.set(clX, FFE+CL_H/2, Z_EAST+1.24); hWall.receiveShadow=true; scene.add(hWall);
+const cLid = new THREE.Mesh(new THREE.BoxGeometry(1.30, 0.06, 3.15), matPine); cLid.position.set(X_BACK+0.81, FFE+CL_H, Z_EAST+1.62); scene.add(cLid);
+const cHdr = new THREE.Mesh(new THREE.BoxGeometry(0.10, CL_H-2.02, 0.90), matPine); cHdr.position.set(clX, FFE+2.02+(CL_H-2.02)/2, Z_DIV-0.48); scene.add(cHdr);
+// Pivoting flush closet door with full-height unobstructed mirror mounted on its INSIDE (-X) face!
 const closetPivot = new THREE.Group(); closetPivot.position.set(clX, FFE, Z_DIV - 0.10);
-const closetDoor = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.02, 0.76), matPine); closetDoor.position.set(0, 1.01, -0.38); closetPivot.add(closetDoor);
-const clHnd = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.03), matBrass); clHnd.position.set(0.04, 1.00, -0.68); closetPivot.add(clHnd);
+const closetDoor = new THREE.Mesh(new THREE.BoxGeometry(0.055, 2.02, 0.76), matPine); closetDoor.position.set(0, 1.01, -0.38); closetPivot.add(closetDoor);
+const clHnd = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.03), matBrass); clHnd.position.set(0.038, 1.00, -0.68); closetPivot.add(clHnd);
+const clMirFrm = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.86, 0.64), matBlack); clMirFrm.position.set(-0.038, 1.01, -0.38); closetPivot.add(clMirFrm);
+const clMir = new THREE.Mesh(new THREE.BoxGeometry(0.012, 1.82, 0.60), new THREE.MeshStandardMaterial({ color: 0xe6f0f5, roughness: 0.06, metalness: 0.94, envMapIntensity: 1.5 }));
+clMir.position.set(-0.046, 1.01, -0.38); closetPivot.add(clMir);
 scene.add(closetPivot);
 // Glowing Ø 1.00 m circular headboard niche (sleek slim bent-plywood trim!)
 const nSh = new THREE.Shape(); nSh.absarc(0,0,0.505,0,Math.PI*2,false);
 const nHl = new THREE.Path(); nHl.absarc(0,0,0.47,0,Math.PI*2,true); nSh.holes.push(nHl);
 const nRing = new THREE.Mesh(new THREE.ExtrudeGeometry(nSh, { depth: 0.045, curveSegments: 56, bevelEnabled: false }), matTrimPine);
-nRing.rotation.y=Math.PI/2; nRing.position.set(clX+0.06, FFE+1.30, Z_EAST+1.62); scene.add(nRing);
+nRing.rotation.y=Math.PI/2; nRing.position.set(clX+0.04, FFE+1.30, Z_EAST+1.62); scene.add(nRing);
 const nBack = new THREE.Mesh(new THREE.CircleGeometry(0.47, 48), new THREE.MeshStandardMaterial({ color: 0xb87e42, emissive: 0xffa640, emissiveIntensity: 0.55 }));
-nBack.rotation.y=Math.PI/2; nBack.position.set(clX+0.075, FFE+1.30, Z_EAST+1.62); scene.add(nBack);
-// Closet interior: 4 matte-black drawers + long kimono hanging + full-height mirror on far end wall
-const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,2.6,8), matBrass); clRod.rotation.x=Math.PI/2; clRod.position.set(X_BACK+0.56, FFE+1.82, Z_EAST+1.45); scene.add(clRod);
-const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.15), matBlack); clDrw.position.set(X_BACK+0.46, FFE+0.43, Z_EAST+2.05); scene.add(clDrw);
+nBack.rotation.y=Math.PI/2; nBack.position.set(clX+0.055, FFE+1.30, Z_EAST+1.62); scene.add(nBack);
+// Closet interior: 4 matte-black drawers (69 cm clear standing room in front!) + long kimono hanging
+const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,2.6,8), matBrass); clRod.rotation.x=Math.PI/2; clRod.position.set(X_BACK+0.50, FFE+1.82, Z_EAST+1.45); scene.add(clRod);
+const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.15), matBlack); clDrw.position.set(X_BACK+0.43, FFE+0.43, Z_EAST+2.00); scene.add(clDrw);
 for (let k=0; k<5; k++) {
   const km = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.44, 0.11), new THREE.MeshStandardMaterial({ color:[0x6e4a3a,0x3b5246,0xa87d56,0x2c333b,0x8e5d4c][k], roughness:0.9 }));
-  km.position.set(X_BACK+0.54, FFE+1.06, Z_EAST+0.42+k*0.18); scene.add(km);
+  km.position.set(X_BACK+0.48, FFE+1.06, Z_EAST+0.42+k*0.18); scene.add(km);
 }
-const clMir = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.85, 0.03), new THREE.MeshStandardMaterial({ color: 0xe6f0f5, roughness: 0.06, metalness: 0.94 }));
-clMir.position.set(X_BACK+0.65, FFE+0.98, Z_EAST+0.20); scene.add(clMir);
 
 // 5h. LAYOUT B: 2.95 m Back-Wall Matte-Black Kitchen (SE, under full-width Clerestory!) + Glowing 80 cm Halo Mirror
 const kitX = X_BACK + 0.48;
@@ -5706,7 +5708,7 @@ for (const pz of [-0.34, 0.34]) {
 }
 const pAcc1 = makePillow(0.32, 0.30, 0.42, matSage);  pAcc1.position.set(-0.56, 0.55, -0.24); pAcc1.rotation.set(0.08, 0.16, -0.45); bedG.add(pAcc1);
 const pAcc2 = makePillow(0.30, 0.28, 0.38, matTerra); pAcc2.position.set(-0.54, 0.54,  0.22); pAcc2.rotation.set(-0.08,-0.22, -0.48); bedG.add(pAcc2);
-registerMovable('Bedroom Platform Bed', bedG, clX+1.08, FFE+0.04, Z_EAST+1.62, 0, 0.95);
+registerMovable('Bedroom Platform Bed', bedG, clX+1.06, FFE+0.04, Z_EAST+1.62, 0, 0.95);
 
 // 7 & 8. Craft Oak Writing Desk (with beveled top & drawer) + Scandinavian Curved-Back Wishbone Chair!
 const dskG = new THREE.Group();
@@ -6365,18 +6367,18 @@ function resolveWallCollisions(pos, r) {
   boxes.push([X_BACK, X_BACK+0.20, Z_EAST, Z_WEST]);
   // Left NE wall (solid)
   boxes.push([X_BACK, CAB_FRONT, Z_WEST-0.20, Z_WEST]);
-  // Right SW boulder wall (solid except when boulder sliding glass open at X=X_BACK+1.55..X_BACK+3.00)
+  // Right SW boulder wall (solid except when 3.30 m boulder sliding glass open at X=X_BACK+1.52..X_BACK+3.16)
   boxes.push([X_BACK, X_BACK+1.52, Z_EAST, Z_EAST+0.20]);
-  boxes.push([X_BACK+2.98, CAB_FRONT, Z_EAST, Z_EAST+0.20]);
-  if (!doors.boulderOpen) boxes.push([X_BACK+1.50, X_BACK+3.02, Z_EAST, Z_EAST+0.20]);
+  boxes.push([X_BACK+3.16, CAB_FRONT, Z_EAST, Z_EAST+0.20]);
+  if (!doors.boulderOpen) boxes.push([X_BACK+1.50, X_BACK+3.18, Z_EAST, Z_EAST+0.20]);
   // Front NW wall (solid right half bedroom + left fixed panel; open at Z=Z_EAST+3.85..Z_EAST+5.45 when front slider open!)
   boxes.push([CAB_FRONT-0.20, CAB_FRONT, Z_EAST, Z_EAST+3.82]);
   boxes.push([CAB_FRONT-0.20, CAB_FRONT, Z_EAST+5.46, Z_WEST]);
   if (!doors.frontOpen) boxes.push([CAB_FRONT-0.20, CAB_FRONT, Z_EAST+3.80, Z_EAST+5.48]);
-  // Central 28 cm storage-spine dividing wall (solid except front pocket doorway X=X_BACK+3.46..CAB_FRONT-0.50)
-  boxes.push([X_BACK, X_BACK+3.46, Z_DIV-0.14, Z_DIV+0.14]);
-  boxes.push([CAB_FRONT-0.50, CAB_FRONT, Z_DIV-0.14, Z_DIV+0.14]);
-  if (!doors.pocketOpen) boxes.push([X_BACK+3.44, CAB_FRONT-0.48, Z_DIV-0.14, Z_DIV+0.14]);
+  // Central dividing wall (solid except wide 1.45 x 2.25 m front pocket doorway X=X_BACK+3.63..CAB_FRONT-0.22)
+  boxes.push([X_BACK, X_BACK+3.63, Z_DIV-0.14, Z_DIV+0.14]);
+  boxes.push([CAB_FRONT-0.22, CAB_FRONT, Z_DIV-0.14, Z_DIV+0.14]);
+  if (!doors.pocketOpen) boxes.push([X_BACK+3.61, CAB_FRONT-0.20, Z_DIV-0.14, Z_DIV+0.14]);
   // Behind-bed walk-in closet wall (solid except flush door at Z=Z_DIV-0.86..Z_DIV-0.10)
   boxes.push([clX-0.08, clX+0.08, Z_EAST, Z_EAST+2.30]);
   if (!doors.closetOpen) boxes.push([clX-0.08, clX+0.08, Z_EAST+2.28, Z_DIV]);
@@ -6816,7 +6818,7 @@ function animate() {
   // 4. Animate Doors, Fold-Down Oak Wall Peninsula, Shower Water, Ferns, Canopy & Forest Motes
   fSlide.position.z += ((doors.frontOpen ? Z_EAST+6.12 : Z_EAST+4.64) - fSlide.position.z) * 0.14;
   bSlide.position.x += ((doors.boulderOpen ? X_BACK+3.92 : X_BACK+2.34) - bSlide.position.x) * 0.14;
-  pocketDoor.position.x += ((doors.pocketOpen ? X_BACK+2.82 : X_BACK+4.12) - pocketDoor.position.x) * 0.14;
+  pocketDoor.position.x += ((doors.pocketOpen ? X_BACK+2.91 : X_BACK+4.355) - pocketDoor.position.x) * 0.14;
   closetPivot.rotation.y += ((doors.closetOpen ? -1.52 : 0.0) - closetPivot.rotation.y) * 0.14;
   foldTablePivot.rotation.x += ((doors.tableUp ? 0.0 : 1.54) - foldTablePivot.rotation.x) * 0.15;
   foldBrackets.scale.z += ((doors.tableUp ? 1.0 : 0.06) - foldBrackets.scale.z) * 0.15;
@@ -6855,7 +6857,7 @@ function animate() {
     const candidates = [
       ['front',   CAB_FRONT,   Z_EAST+4.9, 1.55, player.pos.y > FFE - 0.4],
       ['boulder', X_BACK+2.6,  Z_EAST,     1.55, player.pos.y > FFE - 0.4],
-      ['pocket',  X_BACK+4.1,  Z_DIV,      1.45, player.pos.y > FFE - 0.4],
+      ['pocket',  X_BACK+4.35, Z_DIV,      1.55, player.pos.y > FFE - 0.4],
       ['closet',  clX,         Z_DIV-0.48, 1.35, player.pos.y > FFE - 0.4],
       ['table',   X_BACK+1.48, Z_DIV+0.48, 1.55, player.pos.y > FFE - 0.4],
       ['shower',  shX,         shZ,        1.75, true],
@@ -6888,7 +6890,7 @@ function animate() {
       const labels = {
         front: (doors.frontOpen ? 'Close' : 'Slide Open') + ' Front 3.3 m Glass',
         boulder: (doors.boulderOpen ? 'Close' : 'Slide Open') + ' Boulder Glass',
-        pocket: (doors.pocketOpen ? 'Close' : 'Slide Open') + ' 1.3 m Pocket Door',
+        pocket: (doors.pocketOpen ? 'Close' : 'Slide Open') + ' 1.45 m Pocket Door',
         closet: (doors.closetOpen ? 'Close' : 'Open') + ' Walk-In Closet Door',
         table: (doors.tableUp ? 'Fold Flat Against Wall' : 'Flip Up') + ' Oak Wall Peninsula',
         shower: (showerOn ? 'Turn Off' : 'Turn On') + ' Boulder-Side Outdoor Shower',

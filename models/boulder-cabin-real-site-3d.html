@@ -5273,10 +5273,10 @@ function rebuildCabin() {
   roofGroup.visible = STATE.roofOn;
   cabinRoot.add(roofGroup);
 
-  // 7. OPTION 2: Staggered 16 cm Recessed Dividing-Wall Bookcase + Wide 1.32 m Front Pocket Door
+  // 7. OPTION 2: Staggered 16 cm Recessed Dividing-Wall Bookcase + Wide 1.45 x 2.25 m Front Pocket Door (flush to front wall!)
   const divH = H_BACK - 0.22;
-  const divPocketBay = new THREE.Mesh(makePlankBox(1.30, divH, 0.16), matPine);
-  divPocketBay.position.set(X_BACK + 2.80, FFE + divH/2, Z_DIV); divPocketBay.castShadow = true; divPocketBay.receiveShadow = true; cabinRoot.add(divPocketBay);
+  const divPocketBay = new THREE.Mesh(makePlankBox(1.48, divH, 0.16), matPine);
+  divPocketBay.position.set(X_BACK + 2.89, FFE + divH/2, Z_DIV); divPocketBay.castShadow = true; divPocketBay.receiveShadow = true; cabinRoot.add(divPocketBay);
 
   function buildRecessedLayer(zStart, depth, x0, x1, y0, y1, nMidShelves) {
     const sh = new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(2.15,0); sh.lineTo(2.15,divH); sh.lineTo(0,divH); sh.closePath();
@@ -5299,13 +5299,14 @@ function rebuildCabin() {
   const bedCubbyBack = new THREE.Mesh(makePlankBox(0.70, 0.38, 0.02), matTrimPine);
   bedCubbyBack.position.set(X_BACK + 1.67, FFE + 0.75, Z_DIV - 0.035); cabinRoot.add(bedCubbyBack);
 
-  const divFront = new THREE.Mesh(makePlankBox(0.40, H_FRONT - 0.05, 0.16), matPine);
-  divFront.position.set(CAB_FRONT - 0.33, FFE + (H_FRONT - 0.05)/2, Z_DIV); cabinRoot.add(divFront);
-  const divTop = new THREE.Mesh(makePlankBox(1.38, H_FRONT - 2.10, 0.16), matPine);
-  divTop.position.set(X_BACK + 4.12, FFE + 2.10 + (H_FRONT - 2.10)/2, Z_DIV); cabinRoot.add(divTop);
-  pocketDoor = new THREE.Mesh(new THREE.BoxGeometry(1.32, 2.08, 0.052), matBlack);
-  pDoorClosedX = X_BACK + 4.12; pDoorOpenX = X_BACK + 2.82;
-  pocketDoor.position.set(STATE.pocketOpen ? pDoorOpenX : pDoorClosedX, FFE + 1.04, Z_DIV); cabinRoot.add(pocketDoor);
+  const divFront = new THREE.Mesh(makePlankBox(0.08, H_FRONT - 0.05, 0.16), matPine);
+  divFront.position.set(CAB_FRONT - 0.18, FFE + (H_FRONT - 0.05)/2, Z_DIV); cabinRoot.add(divFront);
+  const divTopH = Math.max(0.08, H_FRONT - WIN_H - 0.03);
+  const divTop = new THREE.Mesh(makePlankBox(1.50, divTopH, 0.16), matPine);
+  divTop.position.set(X_BACK + 4.36, FFE + WIN_H + divTopH/2, Z_DIV); cabinRoot.add(divTop);
+  pocketDoor = new THREE.Mesh(new THREE.BoxGeometry(1.46, WIN_H - 0.02, 0.052), matBlack);
+  pDoorClosedX = X_BACK + 4.355; pDoorOpenX = X_BACK + 2.91;
+  pocketDoor.position.set(STATE.pocketOpen ? pDoorOpenX : pDoorClosedX, FFE + (WIN_H - 0.02)/2, Z_DIV); cabinRoot.add(pocketDoor);
 
   // Option A: Fold-Down Solid White-Oak Wall Peninsula (animated smoothly via Configure toggle!)
   foldTablePivot = new THREE.Group(); foldTablePivot.position.set(X_BACK + 1.56, FFE + 0.88, Z_DIV + 0.125);
@@ -5324,32 +5325,35 @@ function rebuildCabin() {
     addBrace(foldBrackets, [dx, -0.34, 0.01], [dx, -0.02, 0.46], matPost, 0.026);
   }
 
-  // 8. Behind-Bed Capped Walk-In Closet (2.12 m hWall stops cleanly inside pine lining -> ZERO z-fighting!)
-  const clX = X_BACK + 1.15;
-  const hWall = new THREE.Mesh(makePlankBox(0.14, CL_H, 2.12), matPine);
+  // 8. Behind-Bed Capped Walk-In Closet (1.17 m clear interior depth, 69 cm clear in front of drawers, 10 cm LSF headboard wall!)
+  const clX = X_BACK + 1.41;
+  const hWall = new THREE.Mesh(makePlankBox(0.10, CL_H, 2.12), matPine);
   hWall.position.set(clX, FFE + CL_H/2, Z_EAST + 1.24); hWall.receiveShadow = true; cabinRoot.add(hWall);
-  const cLid = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.06, 3.15), matPine); cLid.position.set(X_BACK + 0.62, FFE + CL_H, Z_EAST + 1.62); cabinRoot.add(cLid);
-  const cDoor = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.02, 0.76), matPine); cDoor.position.set(clX, FFE + 1.01, Z_DIV - 0.48); cabinRoot.add(cDoor);
-  const cHdr = new THREE.Mesh(new THREE.BoxGeometry(0.14, CL_H - 2.02, 0.90), matPine); cHdr.position.set(clX, FFE + 2.02 + (CL_H - 2.02)/2, Z_DIV - 0.48); cabinRoot.add(cHdr);
-  const cHnd = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.03), matHardware); cHnd.position.set(clX + 0.05, FFE + 1.00, Z_DIV - 0.78); cabinRoot.add(cHnd);
+  const cLid = new THREE.Mesh(new THREE.BoxGeometry(1.30, 0.06, 3.15), matPine); cLid.position.set(X_BACK + 0.81, FFE + CL_H, Z_EAST + 1.62); cabinRoot.add(cLid);
+  const cDoor = new THREE.Mesh(new THREE.BoxGeometry(0.055, 2.02, 0.76), matPine); cDoor.position.set(clX, FFE + 1.01, Z_DIV - 0.48); cabinRoot.add(cDoor);
+  const cHdr = new THREE.Mesh(new THREE.BoxGeometry(0.10, CL_H - 2.02, 0.90), matPine); cHdr.position.set(clX, FFE + 2.02 + (CL_H - 2.02)/2, Z_DIV - 0.48); cabinRoot.add(cHdr);
+  const cHnd = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.03), matHardware); cHnd.position.set(clX + 0.04, FFE + 1.00, Z_DIV - 0.78); cabinRoot.add(cHnd);
+  // Full-height mirror mounted unobstructed on the INSIDE face of the hinged closet door
+  const clMirFrm = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.86, 0.64), matBlack);
+  clMirFrm.position.set(clX - 0.038, FFE + 1.01, Z_DIV - 0.48); cabinRoot.add(clMirFrm);
+  const clMir = new THREE.Mesh(new THREE.BoxGeometry(0.012, 1.82, 0.60), new THREE.MeshStandardMaterial({ color: 0xe6f0f5, roughness: 0.06, metalness: 0.94, envMapIntensity: 1.5 }));
+  clMir.position.set(clX - 0.046, FFE + 1.01, Z_DIV - 0.48); cabinRoot.add(clMir);
   // Sleek glowing Ø 1.00 m circular headboard niche
   const nSh = new THREE.Shape(); nSh.absarc(0,0,0.505,0,Math.PI*2,false);
   const nHl = new THREE.Path();  nHl.absarc(0,0,0.47,0,Math.PI*2,true); nSh.holes.push(nHl);
   const nRing = new THREE.Mesh(new THREE.ExtrudeGeometry(nSh, { depth: 0.045, curveSegments: 56, bevelEnabled: false }), matTrimPine);
-  nRing.rotation.y = Math.PI/2; nRing.position.set(clX + 0.06, FFE + 1.30, Z_EAST + 1.62); cabinRoot.add(nRing);
+  nRing.rotation.y = Math.PI/2; nRing.position.set(clX + 0.04, FFE + 1.30, Z_EAST + 1.62); cabinRoot.add(nRing);
   const nBack = new THREE.Mesh(new THREE.CircleGeometry(0.47, 48), new THREE.MeshStandardMaterial({ color: 0xb87e42, emissive: 0xffa640, emissiveIntensity: 0.55 }));
-  nBack.rotation.y = Math.PI/2; nBack.position.set(clX + 0.075, FFE + 1.30, Z_EAST + 1.62); cabinRoot.add(nBack);
-  intLightNiche.position.set(clX + 0.32, FFE + 1.30, Z_EAST + 1.62); cabinRoot.add(intLightNiche);
-  intLightCloset.position.set(X_BACK + 0.68, FFE + 1.96, Z_EAST + 1.60); cabinRoot.add(intLightCloset);
+  nBack.rotation.y = Math.PI/2; nBack.position.set(clX + 0.055, FFE + 1.30, Z_EAST + 1.62); cabinRoot.add(nBack);
+  intLightNiche.position.set(clX + 0.30, FFE + 1.30, Z_EAST + 1.62); cabinRoot.add(intLightNiche);
+  intLightCloset.position.set(X_BACK + 0.84, FFE + 1.96, Z_EAST + 1.60); cabinRoot.add(intLightCloset);
 
-  const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,2.6,8), matHardware); clRod.rotation.x = Math.PI/2; clRod.position.set(X_BACK + 0.56, FFE + 1.82, Z_EAST + 1.45); cabinRoot.add(clRod);
-  const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.15), matCabDark); clDrw.position.set(X_BACK + 0.46, FFE + 0.43, Z_EAST + 2.05); cabinRoot.add(clDrw);
+  const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,2.6,8), matHardware); clRod.rotation.x = Math.PI/2; clRod.position.set(X_BACK + 0.50, FFE + 1.82, Z_EAST + 1.45); cabinRoot.add(clRod);
+  const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.15), matCabDark); clDrw.position.set(X_BACK + 0.43, FFE + 0.43, Z_EAST + 2.00); cabinRoot.add(clDrw);
   for (let k=0; k<5; k++) {
     const km = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.44, 0.11), new THREE.MeshStandardMaterial({ color: [0x6e4a3a,0x3b5246,0xa87d56,0x2c333b,0x8e5d4c][k], roughness: 0.9 }));
-    km.position.set(X_BACK + 0.54, FFE + 1.06, Z_EAST + 0.42 + k*0.18); cabinRoot.add(km);
+    km.position.set(X_BACK + 0.48, FFE + 1.06, Z_EAST + 0.42 + k*0.18); cabinRoot.add(km);
   }
-  const clMir = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.85, 0.03), new THREE.MeshStandardMaterial({ color: 0xe6f0f5, roughness: 0.06, metalness: 0.94, envMapIntensity: 1.5 }));
-  clMir.position.set(X_BACK + 0.65, FFE + 0.98, Z_EAST + 0.20); cabinRoot.add(clMir);
 
   // 9. LAYOUT B: 2.95 m Back-Wall Matte-Black Kitchen with European White-Oak Countertop + Glowing 80 cm Halo Mirror!
   const kitX = X_BACK + 0.48;
@@ -5434,7 +5438,7 @@ function rebuildCabin() {
   for (const pz of [-0.34, 0.34]) { const pb = makePillow(0.42, 0.20, 0.62, matLinen); pb.position.set(-0.74, 0.52, pz); pb.rotation.z = -0.26; bedG.add(pb); }
   const pa1 = makePillow(0.32, 0.30, 0.42, matSage);  pa1.position.set(-0.56, 0.55, -0.24); pa1.rotation.set(0.08, 0.16, -0.45); bedG.add(pa1);
   const pa2 = makePillow(0.30, 0.28, 0.38, matTerra); pa2.position.set(-0.54, 0.54,  0.22); pa2.rotation.set(-0.08,-0.22, -0.48); bedG.add(pa2);
-  bedG.position.set(clX + 1.08, FFE + 0.04, bedZ); cabinRoot.add(bedG);
+  bedG.position.set(clX + 1.06, FFE + 0.04, bedZ); cabinRoot.add(bedG);
   intLightBed.position.set(clX + 1.5, FFE + H_FRONT - 0.38, bedZ); cabinRoot.add(intLightBed);
 
   // White-Oak Writing Desk + Steam-Bent Wishbone Chair + Laptop & Warm Ceramic Lamp
@@ -5581,7 +5585,7 @@ function getCamDef(key) {
     porch:        { pos:[4.8+dx*0.5, 2.15+dy, -4.4], tgt:[-0.5+dx, 1.65+dy, 0.8], fov:48, roof:true, note:'Standing on the curved honey-timber porch beside the mossy granite boulder and catenary teak loungers.' },
     bedroom:      { pos:[-3.45+dx, 1.98+dy, -1.15], tgt:[0.3+dx, 1.40+dy, -2.55], fov:64, roof:true, note:'Floating white-oak platform bed, giant 2-pane boulder sliding door left, sleek Ø 1.50 m round window & Wishbone desk ahead.' },
     living:       { pos:[0.48+dx, 1.82+dy, 2.82], tgt:[-3.2+dx, 1.38+dy, 0.55], fov:62, roof:true, note:'Layout B living atelier: 2.95 m back-wall kitchen with European white-oak counter, glowing 80 cm halo mirror, Option 2 recessed shelves & fold-down oak peninsula.' },
-    living_out:   { pos:[-3.35+dx, 1.72+dy, 2.55], tgt:[2.2+dx, 1.35+dy, 0.05], fov:66, roof:true, note:'Looking from back kitchen across living room, open 3.30 m front glass to curved porch, and open 1.32 m pocket door to bedroom.' },
+    living_out:   { pos:[-3.35+dx, 1.72+dy, 2.55], tgt:[2.2+dx, 1.35+dy, 0.05], fov:66, roof:true, note:'Looking from back kitchen across living room, open 3.30 m front glass to curved porch, and open 1.45 x 2.25 m pocket door to bedroom.' },
     closet:     { pos:[-4.15+dx, 2.00+dy, -0.55], tgt:[-4.25+dx, 1.50+dy, -3.55], fov:58, roof:false, note:'Behind-bed walk-in closet capped at 2.15 m so the full-width SE clerestory floods both rooms with light.' },
     shower:     { pos:[-0.65+dx, 1.72+dy, -4.42], tgt:[-4.15+dx, 1.48+dy, -4.18], fov:58, roof:true, note:'SW boulder-side grotto outdoor shower mounted on the charred walk-in-closet wall with slatted cedar screen & brass rainfall head.' },
     clerestory: { pos:[0.0+dx, 1.90+dy, 0.5], tgt:[-4.5+dx, 2.65+dy, -1.2], fov:62, roof:true, note:'Looking back uphill at the unobstructed full-width SE clerestory above the capped closet and back-wall kitchen.' },
