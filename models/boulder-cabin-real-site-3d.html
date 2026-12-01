@@ -5333,11 +5333,13 @@ function rebuildCabin() {
   const cDoor = new THREE.Mesh(new THREE.BoxGeometry(0.055, 2.02, 0.76), matPine); cDoor.position.set(clX, FFE + 1.01, Z_DIV - 0.48); cabinRoot.add(cDoor);
   const cHdr = new THREE.Mesh(new THREE.BoxGeometry(0.10, CL_H - 2.02, 0.90), matPine); cHdr.position.set(clX, FFE + 2.02 + (CL_H - 2.02)/2, Z_DIV - 0.48); cabinRoot.add(cHdr);
   const cHnd = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.03), matHardware); cHnd.position.set(clX + 0.04, FFE + 1.00, Z_DIV - 0.78); cabinRoot.add(cHnd);
-  // Full-height mirror mounted unobstructed on the INSIDE face of the hinged closet door
-  const clMirFrm = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.86, 0.64), matBlack);
-  clMirFrm.position.set(clX - 0.038, FFE + 1.01, Z_DIV - 0.48); cabinRoot.add(clMirFrm);
-  const clMir = new THREE.Mesh(new THREE.BoxGeometry(0.012, 1.82, 0.60), new THREE.MeshStandardMaterial({ color: 0xe6f0f5, roughness: 0.06, metalness: 0.94, envMapIntensity: 1.5 }));
-  clMir.position.set(clX - 0.046, FFE + 1.01, Z_DIV - 0.48); cabinRoot.add(clMir);
+  // Backlit full-height mirror mounted on NE dividing wall centered on the 69 cm aisle (up to 2.5 m step-back!)
+  const clMirGlow = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.91, 0.012), new THREE.MeshStandardMaterial({ color: 0xffe4b0, emissive: 0xffc870, emissiveIntensity: 1.15 }));
+  clMirGlow.position.set(X_BACK + 1.02, FFE + 1.01, Z_DIV - 0.108); cabinRoot.add(clMirGlow);
+  const clMirFrm = new THREE.Mesh(new THREE.BoxGeometry(0.64, 1.87, 0.020), matBlack);
+  clMirFrm.position.set(X_BACK + 1.02, FFE + 1.01, Z_DIV - 0.118); cabinRoot.add(clMirFrm);
+  const clMir = new THREE.Mesh(new THREE.BoxGeometry(0.60, 1.83, 0.014), new THREE.MeshStandardMaterial({ color: 0xe6f0f5, roughness: 0.05, metalness: 0.94, envMapIntensity: 1.5 }));
+  clMir.position.set(X_BACK + 1.02, FFE + 1.01, Z_DIV - 0.126); cabinRoot.add(clMir);
   // Sleek glowing Ø 1.00 m circular headboard niche
   const nSh = new THREE.Shape(); nSh.absarc(0,0,0.505,0,Math.PI*2,false);
   const nHl = new THREE.Path();  nHl.absarc(0,0,0.47,0,Math.PI*2,true); nSh.holes.push(nHl);
@@ -5348,16 +5350,22 @@ function rebuildCabin() {
   intLightNiche.position.set(clX + 0.30, FFE + 1.30, Z_EAST + 1.62); cabinRoot.add(intLightNiche);
   intLightCloset.position.set(X_BACK + 0.84, FFE + 1.96, Z_EAST + 1.60); cabinRoot.add(intLightCloset);
 
-  // Full-width top overhead storage shelf (1.75 m) + 2 deep shelves over 4 drawers + long-hanging rod on SW end
+  // Full-width top overhead storage shelf (1.75 m) + Drawers & 2 Shelves (NE left) + Long Hanging (center) + Big-Box Bay (far SW right)
   const clTopSh = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.030, 2.94), matTrimPine); clTopSh.position.set(X_BACK + 0.44, FFE + 1.75, Z_EAST + 1.66); cabinRoot.add(clTopSh);
-  const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,1.02,8), matHardware); clRod.rotation.x = Math.PI/2; clRod.position.set(X_BACK + 0.50, FFE + 1.66, Z_EAST + 0.72); cabinRoot.add(clRod);
-  const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.15), matCabDark); clDrw.position.set(X_BACK + 0.43, FFE + 0.43, Z_EAST + 1.85); cabinRoot.add(clDrw);
+  const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.10), matCabDark); clDrw.position.set(X_BACK + 0.43, FFE + 0.43, Z_DIV - 0.70); cabinRoot.add(clDrw);
   for (const shY of [1.18, 1.48]) {
-    const dSh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.028, 1.15), matTrimPine); dSh.position.set(X_BACK + 0.42, FFE + shY, Z_EAST + 1.85); cabinRoot.add(dSh);
+    const dSh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.028, 1.10), matTrimPine); dSh.position.set(X_BACK + 0.42, FFE + shY, Z_DIV - 0.70); cabinRoot.add(dSh);
   }
+  const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.96,8), matHardware); clRod.rotation.x = Math.PI/2; clRod.position.set(X_BACK + 0.50, FFE + 1.66, Z_EAST + 1.52); cabinRoot.add(clRod);
   for (let k=0; k<5; k++) {
     const km = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.36, 0.11), new THREE.MeshStandardMaterial({ color: [0x6e4a3a,0x3b5246,0xa87d56,0x2c333b,0x8e5d4c][k], roughness: 0.9 }));
-    km.position.set(X_BACK + 0.48, FFE + 0.98, Z_EAST + 0.36 + k*0.18); cabinRoot.add(km);
+    km.position.set(X_BACK + 0.48, FFE + 0.98, Z_EAST + 1.16 + k*0.18); cabinRoot.add(km);
+  }
+  // Neat stacked storage boxes in far SW corner bay (tucked out of sight of mirror & doorway!)
+  const matBox = new THREE.MeshStandardMaterial({ color: 0xc9b492, roughness: 0.88 });
+  for (let b=0; b<3; b++) {
+    const bx = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.41, 0.72), matBox);
+    bx.position.set(X_BACK + 0.45, FFE + 0.22 + b*0.44, Z_EAST + 0.58); cabinRoot.add(bx);
   }
 
   // 9. LAYOUT B: 2.95 m Back-Wall Matte-Black Kitchen with European White-Oak Countertop + Glowing 80 cm Halo Mirror!

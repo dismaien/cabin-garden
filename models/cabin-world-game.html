@@ -5445,14 +5445,18 @@ const clX = X_BACK + 1.41;
 const hWall = new THREE.Mesh(makePlankBox(0.10, CL_H, 2.12), matPine); hWall.position.set(clX, FFE+CL_H/2, Z_EAST+1.24); hWall.receiveShadow=true; scene.add(hWall);
 const cLid = new THREE.Mesh(new THREE.BoxGeometry(1.30, 0.06, 3.15), matPine); cLid.position.set(X_BACK+0.81, FFE+CL_H, Z_EAST+1.62); scene.add(cLid);
 const cHdr = new THREE.Mesh(new THREE.BoxGeometry(0.10, CL_H-2.02, 0.90), matPine); cHdr.position.set(clX, FFE+2.02+(CL_H-2.02)/2, Z_DIV-0.48); scene.add(cHdr);
-// Pivoting flush closet door with full-height unobstructed mirror mounted on its INSIDE (-X) face!
+// Pivoting flush closet door (clean pine both sides; swings OUT into bedroom)
 const closetPivot = new THREE.Group(); closetPivot.position.set(clX, FFE, Z_DIV - 0.10);
 const closetDoor = new THREE.Mesh(new THREE.BoxGeometry(0.055, 2.02, 0.76), matPine); closetDoor.position.set(0, 1.01, -0.38); closetPivot.add(closetDoor);
 const clHnd = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.03), matBrass); clHnd.position.set(0.038, 1.00, -0.68); closetPivot.add(clHnd);
-const clMirFrm = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.86, 0.64), matBlack); clMirFrm.position.set(-0.038, 1.01, -0.38); closetPivot.add(clMirFrm);
-const clMir = new THREE.Mesh(new THREE.BoxGeometry(0.012, 1.82, 0.60), new THREE.MeshStandardMaterial({ color: 0xe6f0f5, roughness: 0.06, metalness: 0.94, envMapIntensity: 1.5 }));
-clMir.position.set(-0.046, 1.01, -0.38); closetPivot.add(clMir);
 scene.add(closetPivot);
+// Backlit full-height mirror mounted on NE dividing wall centered on the 69 cm aisle (up to 2.5 m full-body step-back!)
+const clMirGlow = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.91, 0.012), new THREE.MeshStandardMaterial({ color: 0xffe4b0, emissive: 0xffc870, emissiveIntensity: 1.15 }));
+clMirGlow.position.set(X_BACK + 1.02, FFE + 1.01, Z_DIV - 0.108); scene.add(clMirGlow);
+const clMirFrm = new THREE.Mesh(new THREE.BoxGeometry(0.64, 1.87, 0.020), matBlack);
+clMirFrm.position.set(X_BACK + 1.02, FFE + 1.01, Z_DIV - 0.118); scene.add(clMirFrm);
+const clMir = new THREE.Mesh(new THREE.BoxGeometry(0.60, 1.83, 0.014), new THREE.MeshStandardMaterial({ color: 0xe6f0f5, roughness: 0.05, metalness: 0.94, envMapIntensity: 1.5 }));
+clMir.position.set(X_BACK + 1.02, FFE + 1.01, Z_DIV - 0.126); scene.add(clMir);
 // Glowing Ø 1.00 m circular headboard niche (sleek slim bent-plywood trim!)
 const nSh = new THREE.Shape(); nSh.absarc(0,0,0.505,0,Math.PI*2,false);
 const nHl = new THREE.Path(); nHl.absarc(0,0,0.47,0,Math.PI*2,true); nSh.holes.push(nHl);
@@ -5460,16 +5464,21 @@ const nRing = new THREE.Mesh(new THREE.ExtrudeGeometry(nSh, { depth: 0.045, curv
 nRing.rotation.y=Math.PI/2; nRing.position.set(clX+0.04, FFE+1.30, Z_EAST+1.62); scene.add(nRing);
 const nBack = new THREE.Mesh(new THREE.CircleGeometry(0.47, 48), new THREE.MeshStandardMaterial({ color: 0xb87e42, emissive: 0xffa640, emissiveIntensity: 0.55 }));
 nBack.rotation.y=Math.PI/2; nBack.position.set(clX+0.055, FFE+1.30, Z_EAST+1.62); scene.add(nBack);
-// Closet interior: full-width top shelf (1.75 m) + 4 matte-black drawers with 2 deep shelves above + long kimono hanging
+// Closet interior: full-width top shelf (1.75 m) + Drawers & 2 Shelves (NE left) + Long Hanging (center) + Big-Box Bay (far SW right)
 const clTopSh = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.030, 2.94), matTrimPine); clTopSh.position.set(X_BACK+0.44, FFE+1.75, Z_EAST+1.66); scene.add(clTopSh);
-const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,1.02,8), matBrass); clRod.rotation.x=Math.PI/2; clRod.position.set(X_BACK+0.50, FFE+1.66, Z_EAST+0.72); scene.add(clRod);
-const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.15), matBlack); clDrw.position.set(X_BACK+0.43, FFE+0.43, Z_EAST+1.85); scene.add(clDrw);
+const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.10), matBlack); clDrw.position.set(X_BACK+0.43, FFE+0.43, Z_DIV-0.70); scene.add(clDrw);
 for (const shY of [1.18, 1.48]) {
-  const dSh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.028, 1.15), matTrimPine); dSh.position.set(X_BACK+0.42, FFE+shY, Z_EAST+1.85); scene.add(dSh);
+  const dSh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.028, 1.10), matTrimPine); dSh.position.set(X_BACK+0.42, FFE+shY, Z_DIV-0.70); scene.add(dSh);
 }
+const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.96,8), matBrass); clRod.rotation.x=Math.PI/2; clRod.position.set(X_BACK+0.50, FFE+1.66, Z_EAST+1.52); scene.add(clRod);
 for (let k=0; k<5; k++) {
   const km = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.36, 0.11), new THREE.MeshStandardMaterial({ color:[0x6e4a3a,0x3b5246,0xa87d56,0x2c333b,0x8e5d4c][k], roughness:0.9 }));
-  km.position.set(X_BACK+0.48, FFE+0.98, Z_EAST+0.36+k*0.18); scene.add(km);
+  km.position.set(X_BACK+0.48, FFE+0.98, Z_EAST+1.16+k*0.18); scene.add(km);
+}
+const matClosetBox = new THREE.MeshStandardMaterial({ color: 0xc9b492, roughness: 0.88 });
+for (let b=0; b<3; b++) {
+  const bx = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.41, 0.72), matClosetBox);
+  bx.position.set(X_BACK+0.45, FFE+0.22+b*0.44, Z_EAST+0.58); scene.add(bx);
 }
 
 // 5h. LAYOUT B: 2.95 m Back-Wall Matte-Black Kitchen (SE, under full-width Clerestory!) + Glowing 80 cm Halo Mirror
@@ -5545,6 +5554,7 @@ addLamp(X_BACK+0.65, FFE+1.52, Z_DIV+2.58, 0xffd28a, 2.2, 4.8);
 addLamp(clX+1.5, FFE+H_FRONT-0.4, Z_EAST+1.62, 0xffb86b, 2.3, 8.0);
 addLamp(clX+0.32, FFE+1.30, Z_EAST+1.62, 0xffa642, 1.8, 3.6);
 addLamp(X_BACK+0.68, FFE+1.96, Z_EAST+1.60, 0xffd699, 2.1, 4.5);      // warm walk-in closet ceiling strip light!
+addLamp(X_BACK+1.02, FFE+1.45, Z_DIV-0.35, 0xffd599, 1.6, 4.2);       // warm backlit NE closet mirror glow!
 addLamp(CAB_FRONT+0.85, FFE+H_FRONT-0.22, 1.45, 0xffb86c, 1.9, 9.5);  // warm porch soffit downlight left
 addLamp(CAB_FRONT+0.85, FFE+H_FRONT-0.22, -2.05, 0xffb86c, 1.8, 9.5); // warm porch soffit downlight right
 addLamp(-0.6, FFE+1.25, -4.35, 0xffaa52, 1.4, 9.5);                   // warm glow spilling onto mossy boulder!
