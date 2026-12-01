@@ -159,7 +159,7 @@ input[type=range]{width:100%;accent-color:var(--brass);cursor:pointer;margin-top
       <label><input type="checkbox" id="cCopper"> Brushed Copper</label>
       <label><input type="checkbox" id="cGrid"> 1 m Scale Grid</label>
       <label><input type="checkbox" id="cTrees" checked> Forest Trees</label>
-      <label><input type="checkbox" id="cTrail" checked> 30.7° Timber Stairs</label>
+      <label><input type="checkbox" id="cTrail" checked> Cut-In Hillside Steps (S1)</label>
     </div>
   </div>
 
@@ -5060,50 +5060,88 @@ function rebuildCabin() {
   netGroup.visible = STATE.netOn;
   cabinRoot.add(netGroup);
 
-  // 4. Continuous, Evenly Graded 30.7° Architectural Timber & Steel Stair (Dirt Footpath -> Left Porch Edge)
+  // 4. Option S1: Partially Cut-In Hillside Chestnut-Sleeper Steps + Short Timber Entry Bridge (Dirt Track -> Left Porch)
   trailGroup = new THREE.Group();
-  const landX = 4.95, landZ = 9.65;
-  const landY = getGroundY(landX, landZ) + 0.06;
-  const sTop = new THREE.Vector3(CAB_FRONT + Math.min(0.95, STATE.porchDepth*0.45), FFE, Z_WEST);
+  const matSlp  = new THREE.MeshStandardMaterial({ color: 0x5c3f26, roughness: 0.94 });
+  const matGrv  = new THREE.MeshStandardMaterial({ color: 0x7d7568, roughness: 0.98 });
+  const matStepSoil = new THREE.MeshStandardMaterial({ color: 0x3b3528, roughness: 0.99 });
+  const sTop = new THREE.Vector3(CAB_FRONT + 1.15, FFE, Z_WEST);
+  const midX = -0.30, midZ = 5.55;
+  const sMid = new THREE.Vector3(midX, Math.min(FFE - 0.55, getGroundY(midX, midZ) + 0.10), midZ);
+  const landX = 4.55, landZ = 9.55;
+  const landY = getGroundY(landX, landZ) + 0.05;
   const sBot = new THREE.Vector3(landX, landY, landZ);
-  const sDir = sBot.clone().sub(sTop), sPerp = new THREE.Vector3(-sDir.z, 0, sDir.x).normalize();
-  const stairYaw = -Math.atan2(sDir.z, sDir.x);
-  const nSteps = Math.max(19, Math.round((FFE - landY) / 0.181));
-  for (const sg of [-0.46, 0.46]) {
-    addBrace(trailGroup, [sTop.x+sPerp.x*sg, sTop.y-0.11, sTop.z+sPerp.z*sg], [sBot.x+sPerp.x*sg, sBot.y-0.11, sBot.z+sPerp.z*sg], matPost, 0.075);
+
+  // Part A: Short 7-step timber & steel upper entry bridge from left porch -> high natural hillside shoulder (sTop -> sMid)
+  const bDir = sMid.clone().sub(sTop), bPerp = new THREE.Vector3(-bDir.z, 0, bDir.x).normalize();
+  const bYaw = -Math.atan2(bDir.z, bDir.x);
+  const nBridge = Math.max(5, Math.round(Math.abs(sTop.y - sMid.y) / 0.185));
+  for (const sg of [-0.43, 0.43]) {
+    addBrace(trailGroup, [sTop.x+bPerp.x*sg, sTop.y-0.10, sTop.z+bPerp.z*sg], [sMid.x+bPerp.x*sg, sMid.y-0.08, sMid.z+bPerp.z*sg], matPost, 0.068);
   }
-  for (const tf of [0.32, 0.66]) {
-    const sp = sTop.clone().lerp(sBot, tf);
-    for (const sg of [-0.46, 0.46]) {
-      const px = sp.x + sPerp.x*sg, pz = sp.z + sPerp.z*sg;
-      const gy = getGroundY(px, pz), ph = Math.max(0.20, (sp.y - 0.11) - gy);
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.075, ph, 0.075), matPost);
-      post.position.set(px, gy + ph/2, pz); post.castShadow = true; trailGroup.add(post);
-      const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.16, 10), matPlinth);
-      pl.position.set(px, gy - 0.03, pz); trailGroup.add(pl);
+  // One compact support pair halfway down the short bridge
+  const bp = sTop.clone().lerp(sMid, 0.52);
+  for (const sg of [-0.43, 0.43]) {
+    const px = bp.x + bPerp.x*sg, pz = bp.z + bPerp.z*sg;
+    const gy = getGroundY(px, pz), ph = Math.max(0.18, (bp.y - 0.10) - gy);
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.068, ph, 0.068), matPost);
+    post.position.set(px, gy + ph/2, pz); post.castShadow = true; trailGroup.add(post);
+    const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.14, 10), matPlinth);
+    pl.position.set(px, gy - 0.02, pz); trailGroup.add(pl);
+  }
+  // Slim single-sided handrail on the downhill side of the short upper bridge only
+  const railSide = -0.52;
+  addBrace(trailGroup, [sTop.x+bPerp.x*railSide, sTop.y+0.90, sTop.z+bPerp.z*railSide], [sMid.x+bPerp.x*railSide, sMid.y+0.90, sMid.z+bPerp.z*railSide], matPost, 0.030);
+  for (const tf of [0.03, 0.50, 0.97]) {
+    const rp = sTop.clone().lerp(sMid, tf);
+    const stn = new THREE.Mesh(new THREE.BoxGeometry(0.030, 0.98, 0.030), matPost);
+    stn.position.set(rp.x + bPerp.x*railSide, rp.y + 0.41, rp.z + bPerp.z*railSide); stn.castShadow = true; trailGroup.add(stn);
+  }
+  for (let i=0; i<nBridge; i++) {
+    const tr = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.050, 1.05), matDeck);
+    tr.position.copy(sTop.clone().lerp(sMid, (i+0.5)/nBridge)); tr.position.y -= 0.025;
+    tr.rotation.y = bYaw; tr.castShadow = true; tr.receiveShadow = true; trailGroup.add(tr);
+  }
+
+  // Grounded mid-landing cut into the hillside shoulder (deep dark-earth crib + thin weathered granite cap)
+  const midBase = new THREE.Mesh(new THREE.BoxGeometry(1.36, 1.25, 1.36), matStepSoil);
+  midBase.position.set(sMid.x, sMid.y - 0.68, sMid.z); midBase.rotation.y = bYaw; midBase.receiveShadow = true; trailGroup.add(midBase);
+  const midCap = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.07, 1.32), matGrv);
+  midCap.position.set(sMid.x, sMid.y - 0.02, sMid.z); midCap.rotation.y = bYaw; midCap.receiveShadow = true; trailGroup.add(midCap);
+
+  // Part B: Smooth curved cut-in hillside chestnut-sleeper & compacted gravel steps hugging real LiDAR terrain (sMid -> sBot)
+  const nCut = 17;
+  const cP0 = [sMid.x, sMid.z], cP1 = [-1.05, 7.65], cP2 = [sBot.x, sBot.z];
+  for (let i=0; i<nCut; i++) {
+    const t = (i + 0.65) / (nCut + 0.15);
+    const omt = 1 - t;
+    const sx = omt*omt*cP0[0] + 2*omt*t*cP1[0] + t*t*cP2[0];
+    const sz = omt*omt*cP0[1] + 2*omt*t*cP1[1] + t*t*cP2[1];
+    const tx = 2*omt*(cP1[0]-cP0[0]) + 2*t*(cP2[0]-cP1[0]);
+    const tz = 2*omt*(cP1[1]-cP0[1]) + 2*t*(cP2[1]-cP1[1]);
+    const tLen = Math.hypot(tx, tz) || 1;
+    const pFwdX = tx / tLen, pFwdZ = tz / tLen;
+    const pPerpX = -pFwdZ, pPerpZ = pFwdX;
+    const stepYaw = -Math.atan2(tz, tx);
+    const gy = getGroundY(sx, sz);
+    // Deep earth-toned retaining base sunk into the hillside (zero floating underside on steep bank)
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.10, 1.18), matStepSoil);
+    base.position.set(sx, gy - 0.56, sz); base.rotation.y = stepYaw;
+    base.receiveShadow = true; trailGroup.add(base);
+    // Thin weathered crushed-granite gravel walking pad flush on top
+    const tread = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.06, 1.16), matGrv);
+    tread.position.set(sx, gy + 0.01, sz); tread.rotation.y = stepYaw;
+    tread.receiveShadow = true; trailGroup.add(tread);
+    // Rustic chestnut timber sleeper nosing at front downhill lip of each cut-in step
+    const slp = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.21, 1.24), matSlp);
+    slp.position.set(sx + pFwdX*0.26, gy - 0.04, sz + pFwdZ*0.26); slp.rotation.y = stepYaw;
+    slp.castShadow = true; slp.receiveShadow = true; trailGroup.add(slp);
+    // Two short driven timber stakes holding each sleeper into the hillside
+    for (const side of [-0.56, 0.56]) {
+      const stk = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.34, 6), matSlp);
+      stk.position.set(sx + pFwdX*0.32 + pPerpX*side, gy - 0.08, sz + pFwdZ*0.32 + pPerpZ*side);
+      stk.castShadow = true; trailGroup.add(stk);
     }
-    addBrace(trailGroup, [sp.x-sPerp.x*0.46, sp.y-0.16, sp.z-sPerp.z*0.46], [sp.x+sPerp.x*0.46, sp.y-0.16, sp.z+sPerp.z*0.46], matPost, 0.055);
-  }
-  const railSide = -0.56;
-  addBrace(trailGroup, [sTop.x+sPerp.x*railSide, sTop.y+0.92, sTop.z+sPerp.z*railSide], [sBot.x+sPerp.x*railSide, sBot.y+0.92, sBot.z+sPerp.z*railSide], matPost, 0.032);
-  for (const tf of [0.02, 0.34, 0.67, 0.98]) {
-    const rp = sTop.clone().lerp(sBot, tf);
-    const stn = new THREE.Mesh(new THREE.BoxGeometry(0.032, 1.02, 0.032), matPost);
-    stn.position.set(rp.x + sPerp.x*railSide, rp.y + 0.42, rp.z + sPerp.z*railSide); stn.castShadow = true; trailGroup.add(stn);
-  }
-  for (let i=0; i<nSteps; i++) {
-    const tr = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.052, 1.12), matDeck);
-    tr.position.copy(sTop.clone().lerp(sBot, (i+0.5)/nSteps)); tr.position.y -= 0.026;
-    tr.rotation.y = stairYaw; tr.castShadow = true; tr.receiveShadow = true; trailGroup.add(tr);
-  }
-  const matSlp = new THREE.MeshStandardMaterial({ color: 0x5c4128, roughness: 0.94 });
-  const matGrv = new THREE.MeshStandardMaterial({ color: 0xb0a796, roughness: 0.98 });
-  const entryPad = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.14, 1.38), matGrv);
-  entryPad.position.set(landX + 0.15, landY - 0.06, landZ + 0.25); entryPad.rotation.y = stairYaw; entryPad.receiveShadow = true; trailGroup.add(entryPad);
-  for (const off of [-0.62, 0.62]) {
-    const curb = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.16, 0.14), matSlp);
-    curb.position.set(landX + 0.15 + sPerp.x*off, landY - 0.04, landZ + 0.25 + sPerp.z*off);
-    curb.rotation.y = stairYaw; curb.castShadow = true; trailGroup.add(curb);
   }
   trailGroup.visible = STATE.trailOn;
   cabinRoot.add(trailGroup);
@@ -5177,18 +5215,18 @@ function rebuildCabin() {
   const wIn = new THREE.Mesh(scaleWallUVs(new THREE.ExtrudeGeometry(wShape, { depth: 0.03, bevelEnabled: false }), 0.92, 0.72), matPine);
   wIn.position.set(X_BACK, FFE, Z_WEST - 0.18); wIn.receiveShadow = true; cabinRoot.add(wIn);
 
-  // 6c. Right Boulder Wall (SW, Bedroom): 2.95 m 2-Pane Uninterrupted Sliding Glass
+  // 6c. Right Boulder Wall (SW, Bedroom): 3.30 m 2-Pane Uninterrupted Sliding Glass (Y = 1.50 -> 4.80 m, identical twin to W1!)
   const eShape = new THREE.Shape();
   eShape.moveTo(0,0); eShape.lineTo(CAB_LEN,0); eShape.lineTo(CAB_LEN,H_FRONT); eShape.lineTo(0,H_BACK); eShape.closePath();
-  const hSW = new THREE.Path(); hSW.moveTo(1.50, 0.02); hSW.lineTo(4.50, 0.02); hSW.lineTo(4.50, WIN_H); hSW.lineTo(1.50, WIN_H); hSW.closePath();
+  const hSW = new THREE.Path(); hSW.moveTo(1.50, 0.02); hSW.lineTo(4.80, 0.02); hSW.lineTo(4.80, WIN_H); hSW.lineTo(1.50, WIN_H); hSW.closePath();
   eShape.holes.push(hSW);
   const eOut = new THREE.Mesh(scaleWallUVs(new THREE.ExtrudeGeometry(eShape, { depth: 0.14, bevelEnabled: false }), 0.72, 0.72), matSiding);
   eOut.position.set(X_BACK, FFE, Z_EAST); eOut.castShadow = true; eOut.receiveShadow = true; cabinRoot.add(eOut);
   const eIn = new THREE.Mesh(scaleWallUVs(new THREE.ExtrudeGeometry(eShape, { depth: 0.03, bevelEnabled: false }), 0.92, 0.72), matPine);
   eIn.position.set(X_BACK, FFE, Z_EAST + 0.15); eIn.receiveShadow = true; cabinRoot.add(eIn);
-  const bFixed = makeSlidePanel(1.52, WIN_H - 0.02, 'x'); bFixed.position.set(X_BACK + 3.74, FFE + WIN_H/2, Z_EAST + 0.05); cabinRoot.add(bFixed);
-  bPanelSlide = makeSlidePanel(1.52, WIN_H - 0.02, 'x');
-  bDoorClosedX = X_BACK + 2.26; bDoorOpenX = X_BACK + 3.55;
+  const bFixed = makeSlidePanel(1.68, WIN_H - 0.02, 'x'); bFixed.position.set(X_BACK + 3.96, FFE + WIN_H/2, Z_EAST + 0.05); cabinRoot.add(bFixed);
+  bPanelSlide = makeSlidePanel(1.68, WIN_H - 0.02, 'x');
+  bDoorClosedX = X_BACK + 2.34; bDoorOpenX = X_BACK + 3.92;
   bPanelSlide.position.set(STATE.boulderOpen ? bDoorOpenX : bDoorClosedX, FFE + WIN_H/2, Z_EAST + 0.11); cabinRoot.add(bPanelSlide);
 
   // 6d. Front Downhill Wall (NW): 3.30 x 2.25 m 2-Pane Slider (or 4-Pane French) + Sleek Ø 1.40 m Bedroom Round Window (outer trim top DEAD-FLUSH at WIN_H!)
