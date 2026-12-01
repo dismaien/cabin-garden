@@ -5460,12 +5460,16 @@ const nRing = new THREE.Mesh(new THREE.ExtrudeGeometry(nSh, { depth: 0.045, curv
 nRing.rotation.y=Math.PI/2; nRing.position.set(clX+0.04, FFE+1.30, Z_EAST+1.62); scene.add(nRing);
 const nBack = new THREE.Mesh(new THREE.CircleGeometry(0.47, 48), new THREE.MeshStandardMaterial({ color: 0xb87e42, emissive: 0xffa640, emissiveIntensity: 0.55 }));
 nBack.rotation.y=Math.PI/2; nBack.position.set(clX+0.055, FFE+1.30, Z_EAST+1.62); scene.add(nBack);
-// Closet interior: 4 matte-black drawers (69 cm clear standing room in front!) + long kimono hanging
-const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,2.6,8), matBrass); clRod.rotation.x=Math.PI/2; clRod.position.set(X_BACK+0.50, FFE+1.82, Z_EAST+1.45); scene.add(clRod);
-const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.15), matBlack); clDrw.position.set(X_BACK+0.43, FFE+0.43, Z_EAST+2.00); scene.add(clDrw);
+// Closet interior: full-width top shelf (1.75 m) + 4 matte-black drawers with 2 deep shelves above + long kimono hanging
+const clTopSh = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.030, 2.94), matTrimPine); clTopSh.position.set(X_BACK+0.44, FFE+1.75, Z_EAST+1.66); scene.add(clTopSh);
+const clRod = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,1.02,8), matBrass); clRod.rotation.x=Math.PI/2; clRod.position.set(X_BACK+0.50, FFE+1.66, Z_EAST+0.72); scene.add(clRod);
+const clDrw = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.86, 1.15), matBlack); clDrw.position.set(X_BACK+0.43, FFE+0.43, Z_EAST+1.85); scene.add(clDrw);
+for (const shY of [1.18, 1.48]) {
+  const dSh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.028, 1.15), matTrimPine); dSh.position.set(X_BACK+0.42, FFE+shY, Z_EAST+1.85); scene.add(dSh);
+}
 for (let k=0; k<5; k++) {
-  const km = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.44, 0.11), new THREE.MeshStandardMaterial({ color:[0x6e4a3a,0x3b5246,0xa87d56,0x2c333b,0x8e5d4c][k], roughness:0.9 }));
-  km.position.set(X_BACK+0.48, FFE+1.06, Z_EAST+0.42+k*0.18); scene.add(km);
+  const km = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.36, 0.11), new THREE.MeshStandardMaterial({ color:[0x6e4a3a,0x3b5246,0xa87d56,0x2c333b,0x8e5d4c][k], roughness:0.9 }));
+  km.position.set(X_BACK+0.48, FFE+0.98, Z_EAST+0.36+k*0.18); scene.add(km);
 }
 
 // 5h. LAYOUT B: 2.95 m Back-Wall Matte-Black Kitchen (SE, under full-width Clerestory!) + Glowing 80 cm Halo Mirror
