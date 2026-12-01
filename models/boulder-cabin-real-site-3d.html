@@ -5406,7 +5406,7 @@ function rebuildCabin() {
   const hMir = new THREE.Mesh(new THREE.CircleGeometry(0.40, 48), new THREE.MeshStandardMaterial({ color: 0xdde8ed, roughness: 0.06, metalness: 0.94, envMapIntensity: 1.5 }));
   hMir.rotation.y = Math.PI/2; hMir.position.set(X_BACK + 0.21, FFE + 1.52, Z_DIV + 2.58); cabinRoot.add(hMir);
   intLightHalo.position.set(X_BACK + 0.65, FFE + 1.52, Z_DIV + 2.58); cabinRoot.add(intLightHalo);
-  const acIn = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.88), matCabDark); acIn.position.set(X_BACK + 0.30, FFE + clereSill - 0.22, Z_DIV + 0.95); cabinRoot.add(acIn);
+  const acIn = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.84), matCabDark); acIn.position.set(X_BACK + 0.30, FFE + clereSill - 0.22, Z_DIV + 1.40); cabinRoot.add(acIn);
 
   // Kitchen Props + Recessed Bookcase Books & Ceramic Vessels
   const matB1 = new THREE.MeshStandardMaterial({ color: 0x3f5446, roughness: 0.85 });

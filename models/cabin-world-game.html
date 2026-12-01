@@ -5530,7 +5530,7 @@ hGlow.rotation.y = Math.PI/2; hGlow.position.set(X_BACK+0.20, FFE+1.52, Z_DIV+2.
 const hMir = new THREE.Mesh(new THREE.CircleGeometry(0.40, 48), new THREE.MeshStandardMaterial({ color: 0xdde8ed, roughness: 0.06, metalness: 0.92 }));
 hMir.rotation.y = Math.PI/2; hMir.position.set(X_BACK+0.21, FFE+1.52, Z_DIV+2.58); scene.add(hMir);
 // Matte-black Inverter AC Mini-Split high under SE Clerestory + Modern Matte-Black Wall Outlets (no floor outlets!)
-const acIn = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.88), matCabDark); acIn.position.set(X_BACK+0.30, FFE+clereSill-0.22, Z_DIV+0.95); scene.add(acIn);
+const acIn = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.84), matCabDark); acIn.position.set(X_BACK+0.30, FFE+clereSill-0.22, Z_DIV+1.40); scene.add(acIn);
 for (const [ox, oy, oz, ry] of [
   [X_BACK+0.20, FFE+1.10, Z_DIV+1.92, Math.PI/2], [X_BACK+0.20, FFE+1.10, Z_DIV+2.95, Math.PI/2],
   [CAB_FRONT-0.17, FFE+0.35, Z_EAST+1.62, Math.PI/2], [clX+0.08, FFE+0.48, Z_EAST+0.78, Math.PI/2],
